@@ -87,6 +87,7 @@ PFL_ROSTER = [
     ("Duraku", "M", "grad"),
     ("De'Ath", "A", "grad"),
     ("Colclasure", "A", "grad"),
+    ("Eckelmann", "J", "undergrad"),
     ("Im", "H", "undergrad"),
     ("Holland", "J", "undergrad"),
     ("Cusson", "E", "undergrad"),
@@ -97,6 +98,7 @@ PFL_ROSTER = [
     ("Wolfer", "L", "postdoc"),  # Wölfer, matched accent-insensitively
     ("Barraza-Alfaro", "M", "postdoc"),
     ("Speedie", "J", "postdoc"),
+    ("Lankhaar", "B", "postdoc"),
 ]
 PFL_SYMBOLS = {"undergrad": "†", "grad": "‡", "postdoc": "§"}  # † ‡ §
 PFL_LABELS = {"undergrad": "undergraduate", "grad": "graduate student", "postdoc": "postdoc"}
