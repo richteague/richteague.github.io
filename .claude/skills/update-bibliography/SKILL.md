@@ -42,6 +42,11 @@ switches it to rank across co-authored papers too.
 
 ## Notes
 
+- New arXiv papers reach the library via `sync_scix_libraries.py`, which the
+  daily workflow runs before this script. To pull in a paper that just
+  appeared, run `python3 sync_scix_libraries.py --dry-run`, then without
+  `--dry-run`, before step 2.
+
 - The default library id is baked into the script
   (`uxd2UZZ5QSGSqcI7i3llMQ`, Richard's public ADS library). Override with
   `--library <id>` if it ever changes.

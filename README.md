@@ -13,7 +13,8 @@ matching PDF export and a script that syncs the publication list from ADS.
 | `fonts/` | Self-hosted Spectral + Source Serif 4 subsets (Latin only), avoiding a runtime dependency on Google Fonts. |
 | `make-pdf.sh` | Regenerates `teagueCV.pdf` from `index.html` via headless Chrome; also builds local-only variant PDFs (see below). |
 | `update_bibliography.py` | Regenerates the "Refereed Publications" and "Most Cited Publications" sections from a NASA/ADS public library. |
-| `.github/workflows/` | CI: rebuilds the PDF on push, refreshes the bibliography weekly. |
+| `sync_scix_libraries.py` | Finds new arXiv papers by R. Teague and adds them to the SciX all-papers, first-author, not-first-author and exoALMA libraries. |
+| `.github/workflows/` | CI: rebuilds the PDF on push; syncs arXiv → SciX daily and refreshes the bibliography when papers are added (and weekly regardless). |
 
 ## Editing the CV
 
@@ -172,7 +173,24 @@ Check the diff — author formatting and venue parsing are best-effort (see the
 script's docstring for known edge cases: hyphenated names, unusual venues,
 etc). Then regenerate the PDF and commit.
 
-This also happens automatically once a week — see CI below.
+This also happens automatically — see CI below.
+
+## Syncing new arXiv papers into SciX
+
+```sh
+python3 sync_scix_libraries.py --dry-run   # report what would be added
+python3 sync_scix_libraries.py             # add them
+```
+
+Searches arXiv (astro-ph, last 14 days) for papers with an author "R… Teague",
+adds any not already in the all-papers SciX library (the one the CV is built
+from), then files the recent papers into whichever of the first-author,
+not-first-author and exoALMA libraries they belong in (`SUBSET_LIBRARIES`).
+Only papers inside the lookback window are filed, so older papers you've
+deliberately left out of a sub-library stay out. It only ever adds. Library ids, the lookback window and an
+`ARXIV_IGNORE` list (for papers you've removed on purpose and don't want
+re-added) are constants at the top of the script. A paper ADS hasn't ingested
+yet is skipped and retried on the next run.
 
 ## CI
 
@@ -184,8 +202,10 @@ Two GitHub Actions workflows:
   itself when the same push also touches `update_bibliography.py`: that fires
   `update-bibliography.yml`, which rebuilds the PDF in its own PR, and building
   it in both places makes that PR's auto-merge fail on a `teagueCV.pdf` conflict.
-- **`update-bibliography.yml`** — runs `update_bibliography.py` every Monday
-  (or on demand via `workflow_dispatch`), rebuilds `teagueCV.pdf` to match, and
+- **`update-bibliography.yml`** — runs daily: first `sync_scix_libraries.py`
+  (new arXiv papers → SciX all-papers, first-author, not-first-author and exoALMA libraries); then, if that added anything, or it's
+  Monday, or the run was manual/triggered by a push of either script, runs
+  `update_bibliography.py`, rebuilds `teagueCV.pdf` to match, and
   opens a PR with both — then **merges it automatically**, so new papers and
   refreshed citation counts (both the "Refereed Publications" and "Most Cited
   Publications" sections) go live with no manual step. The PDF is rebuilt inside

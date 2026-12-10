@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # A push that also touches update_bibliography.py fires update-bibliography.yml,
+      # A push that also touches update_bibliography.py or sync_scix_libraries.py fires update-bibliography.yml,
       # which rebuilds the PDF inside its own PR. Building it here too races that PR:
       # whichever commits teagueCV.pdf second hits a binary merge conflict and the
       # bibliography auto-merge fails. So defer to that workflow in that case.
@@ -30,8 +30,8 @@ jobs:
           BEFORE: ${{ github.event.before }}
         run: |
           git fetch --quiet --depth=1 origin "$BEFORE"
-          if git diff --name-only "$BEFORE" HEAD | grep -qx update_bibliography.py; then
-            echo "update_bibliography.py changed; leaving the PDF to update-bibliography.yml"
+          if git diff --name-only "$BEFORE" HEAD | grep -qxE 'update_bibliography\.py|sync_scix_libraries\.py'; then
+            echo "bibliography script changed; leaving the PDF to update-bibliography.yml"
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
 
