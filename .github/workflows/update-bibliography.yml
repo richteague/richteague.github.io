@@ -3,8 +3,8 @@ name: Refresh bibliography
 # Daily arXiv -> SciX sync, plus a weekly CV refresh.
 #
 # Every day: sync_scix_libraries.py looks on arXiv for new astro-ph papers by
-# R. Teague and adds them to the SciX all-papers library and (if first-authored)
-# the first-author library. If anything was added, the CV is regenerated below.
+# R. Teague and adds them to the SciX all-papers library and (if "exoALMA" is in
+# the title) the exoALMA library. If anything was added, the CV is regenerated below.
 # On Mondays, manual runs and pushes of the scripts, the CV is regenerated
 # regardless, to pick up citation-count drift. Days with no new paper commit
 # nothing, so main doesn't get a daily citation-count commit.

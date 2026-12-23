@@ -13,7 +13,7 @@ matching PDF export and a script that syncs the publication list from ADS.
 | `fonts/` | Self-hosted Spectral + Source Serif 4 subsets (Latin only), avoiding a runtime dependency on Google Fonts. |
 | `make-pdf.sh` | Regenerates `teagueCV.pdf` from `index.html` via headless Chrome; also builds local-only variant PDFs (see below). |
 | `update_bibliography.py` | Regenerates the "Refereed Publications" and "Most Cited Publications" sections from a NASA/ADS public library. |
-| `sync_scix_libraries.py` | Finds new arXiv papers by R. Teague and adds them to the SciX all-papers, first-author, not-first-author and exoALMA libraries. |
+| `sync_scix_libraries.py` | Finds new arXiv papers by R. Teague and adds them to the SciX all-papers and exoALMA libraries. |
 | `.github/workflows/` | CI: rebuilds the PDF on push; syncs arXiv → SciX daily and refreshes the bibliography when papers are added (and weekly regardless). |
 
 ## Editing the CV
@@ -184,8 +184,8 @@ python3 sync_scix_libraries.py             # add them
 
 Searches arXiv (astro-ph, last 14 days) for papers with an author "R… Teague",
 adds any not already in the all-papers SciX library (the one the CV is built
-from), then files the recent papers into whichever of the first-author,
-not-first-author and exoALMA libraries they belong in (`SUBSET_LIBRARIES`).
+from), then files the recent ones with "exoALMA" in the title into the exoALMA
+library (`SUBSET_LIBRARIES`).
 Only papers inside the lookback window are filed, so older papers you've
 deliberately left out of a sub-library stay out. It only ever adds. Library ids, the lookback window and an
 `ARXIV_IGNORE` list (for papers you've removed on purpose and don't want
@@ -203,7 +203,7 @@ Two GitHub Actions workflows:
   `update-bibliography.yml`, which rebuilds the PDF in its own PR, and building
   it in both places makes that PR's auto-merge fail on a `teagueCV.pdf` conflict.
 - **`update-bibliography.yml`** — runs daily: first `sync_scix_libraries.py`
-  (new arXiv papers → SciX all-papers, first-author, not-first-author and exoALMA libraries); then, if that added anything, or it's
+  (new arXiv papers → SciX all-papers and exoALMA libraries); then, if that added anything, or it's
   Monday, or the run was manual/triggered by a push of either script, runs
   `update_bibliography.py`, rebuilds `teagueCV.pdf` to match, and
   opens a PR with both — then **merges it automatically**, so new papers and

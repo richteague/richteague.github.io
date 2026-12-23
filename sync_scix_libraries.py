@@ -4,7 +4,7 @@ Find R. Teague's new arXiv papers and add them to his SciX (ADS) libraries.
 
 Requires:
     pip install requests
-    export ADS_API_TOKEN=...   (must belong to the account that owns both libraries)
+    export ADS_API_TOKEN=...   (must belong to the account that owns the libraries)
 
 Usage:
     python3 sync_scix_libraries.py              # add any new papers
@@ -25,8 +25,8 @@ What it does, in order:
   4. Adds them to ALL_PAPERS_LIBRARY_ID.
   5. Files the recent papers (those from step 1 now in the all-papers library,
      whether added today or earlier) into each library in SUBSET_LIBRARIES
-     whose rule they match -- first-authored by R. Teague, not first-authored,
-     or "exoALMA" in the title. Only papers inside the arXiv lookback window
+     whose rule they match (currently just the exoALMA library: "exoALMA" in
+     the title). Only papers inside the arXiv lookback window
      are considered, so older papers you chose to leave out of a subset library
      stay out; re-checking the whole window (not just today's additions) means
      a run that died between steps 4 and 5 is repaired the next day. Nothing is
@@ -62,7 +62,6 @@ from update_bibliography import (
     fetch_library_bibcodes,
     fetch_metadata,
     get_token,
-    is_self_first_author,
 )
 
 ALL_PAPERS_LIBRARY_ID = DEFAULT_LIBRARY_ID  # the library the CV is built from
@@ -75,8 +74,6 @@ def is_exoalma(rec):
 # (description, library id, rule) -- each library is kept a superset of the
 # all-papers library's papers matching its rule.
 SUBSET_LIBRARIES = [
-    ("first-author", "7Xkn3lxKTJKnWhj-rUcQcQ", is_self_first_author),
-    ("not-first-author", "cy-zxSguSI66pU2EHucpzQ", lambda r: not is_self_first_author(r)),
     ("exoALMA", "ThiPezBnTuyFcRp_PniTDw", is_exoalma),
 ]
 LOOKBACK_DAYS = 14
